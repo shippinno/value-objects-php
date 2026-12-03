@@ -347,12 +347,10 @@ class CurrencyTest extends TestCase
         $this->assertSame(Currency::zwd()->decimalPlaces(), 2);
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Invalid currency code: WTF
-     */
     public function testInvalidIsoCodeDoesNotWorkAsFactoryMethod()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid currency code: WTF');
         Currency::wtf();
     }
 }

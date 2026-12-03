@@ -29,12 +29,10 @@ class MoneyTest extends TestCase
         $this->assertTrue($money->equals(new Money(12345, Currency::usd())));
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Moneys with different currencies cannot be added: USD, JPY
-     */
     public function testMoneysWithDifferentCurrenciesCannotBeAdded()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Moneys with different currencies cannot be added: USD, JPY');
         (new Money(12345, Currency::usd()))->add(new Money(12345, Currency::jpy()));
     }
 
@@ -46,12 +44,10 @@ class MoneyTest extends TestCase
         $this->assertTrue($money->equals(new Money(54321, Currency::usd())));
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Money with different currency cannot be subtracted: USD, JPY
-     */
     public function testMoneyWithDifferentCurrencyCannotBeSubtracted()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Money with different currency cannot be subtracted: USD, JPY');
         (new Money(12345, Currency::usd()))->sub(new Money(12345, Currency::jpy()));
     }
 
@@ -70,12 +66,10 @@ class MoneyTest extends TestCase
         $this->assertTrue($money->equals(new Money(12345, Currency::usd())));
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Cannot increase by negative amount: -1
-     */
     public function testIncreaseByNegativeAmountThrowsException()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Cannot increase by negative amount: -1');
         (new Money(12345, Currency::usd()))->increaseAmountBy(-1);
     }
 
@@ -87,12 +81,10 @@ class MoneyTest extends TestCase
         $this->assertTrue($money->equals(new Money(54321, Currency::usd())));
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Cannot decrease by negative amount: -1
-     */
     public function testDecreaseByNegativeAmountThrowsException()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Cannot decrease by negative amount: -1');
         (new Money(12345, Currency::usd()))->decreaseAmountBy(-1);
     }
 }

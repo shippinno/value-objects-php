@@ -8,39 +8,31 @@ use PHPUnit\Framework\TestCase;
 
 class DateTest extends TestCase
 {
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Month must be between 1 and 12: 0
-     */
     public function testMonthCannotBeSmallerThan1()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Month must be between 1 and 12: 0');
         new Date(2018, 0, 1);
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Month must be between 1 and 12: 13
-     */
     public function testMonthCannotBeGreaterThan12()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Month must be between 1 and 12: 13');
         new Date(2018, 13, 1);
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Day must be between 1 and 31: 0
-     */
     public function testDayCannotBeSmallerThan1()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Day must be between 1 and 31: 0');
         new Date(2018, 1, 0);
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Day must be between 1 and 31: 32
-     */
     public function testMonthCannotBeGreaterThan31()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Day must be between 1 and 31: 32');
         new Date(2018, 1, 32);
     }
 

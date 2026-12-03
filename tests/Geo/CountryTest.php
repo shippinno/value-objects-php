@@ -19,12 +19,10 @@ class CountryTest extends TestCase
         $this->assertFalse(Country::us()->equals(Country::jp()));
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Invalid country code: XX
-     */
     public function testInvalidIsoCodeDoesNotWorkAsFactoryMethod()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid country code: XX');
         Country::xx();
     }
 }

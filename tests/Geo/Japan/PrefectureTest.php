@@ -244,12 +244,10 @@ class PrefectureTest extends TestCase
         $this->assertTrue(Prefecture::okinawa()->region()->equals(Region::okinawa()));
     }
 
-    /**
-     * @expectedException \BadMethodCallException
-     * @expectedExceptionMessage Cannot call static method: sato
-     */
     public function testInvalidFactoryMethod()
     {
+        $this->expectException(\BadMethodCallException::class);
+        $this->expectExceptionMessage('Cannot call static method: sato');
         Prefecture::sato();
     }
 
@@ -261,12 +259,10 @@ class PrefectureTest extends TestCase
         $this->assertTrue(Prefecture::ofKanjiName('沖縄')->region()->equals(Region::okinawa()));
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage There is no prefecture of kanji name: 東都
-     */
     public function testCreationFromInvalidKanjiName()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('There is no prefecture of kanji name: 東都');
         Prefecture::ofKanjiName('東都');
     }
 
@@ -283,12 +279,10 @@ class PrefectureTest extends TestCase
         $this->assertTrue(Prefecture::ofSuffixedKanjiName('沖縄県')->region()->equals(Region::okinawa()));
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage There is no prefecture of suffixed kanji name: 大阪都
-     */
     public function testCreationFromInvalidSuffixedKanjiName()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('There is no prefecture of suffixed kanji name: 大阪都');
         Prefecture::ofSuffixedKanjiName('大阪都');
     }
 }

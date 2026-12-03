@@ -7,11 +7,11 @@ use PHPUnit\Framework\TestCase;
 class UrlTest extends TestCase
 {
     /**
-     * @expectedException \InvalidArgumentException
      * @expectedMessage Invalid URL: this_is_not_url
      */
     public function testConstructorReturnsExceptionIfUrlIsInvalid()
     {
+        $this->expectException(\InvalidArgumentException::class);
         new Url('this_is_not_url');
     }
 

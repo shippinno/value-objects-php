@@ -7,11 +7,11 @@ use PHPUnit\Framework\TestCase;
 class IpAddressV6Test extends TestCase
 {
     /**
-     * @expectedException \InvalidArgumentException
      * @expectedMessage Invalid IP address v6: this_is_not_ipv6
      */
     public function testConstructorReturnsExceptionIfIpV6IsInvalid()
     {
+        $this->expectException(\InvalidArgumentException::class);
         new IpAddressV6('this_is_not_ipv6');
     }
 

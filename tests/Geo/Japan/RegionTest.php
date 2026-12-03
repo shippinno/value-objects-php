@@ -28,12 +28,10 @@ class RegionTest extends TestCase
         $this->assertSame('沖縄', Region::okinawa()->kanjiName());
     }
 
-    /**
-     * @expectedException \BadMethodCallException
-     * @expectedExceptionMessage Cannot call static method: tokyo
-     */
     public function testInvalidFactoryMethod()
     {
+        $this->expectException(\BadMethodCallException::class);
+        $this->expectExceptionMessage('Cannot call static method: tokyo');
         Region::tokyo();
     }
 
@@ -50,12 +48,10 @@ class RegionTest extends TestCase
         $this->assertTrue(Region::fromName('okiNawa')->equals(Region::okinawa()));
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Invalid region name: Tokyo
-     */
     public function testFromNameWithInvalidValue()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid region name: Tokyo');
         Region::fromName('Tokyo');
     }
 
@@ -72,12 +68,10 @@ class RegionTest extends TestCase
         $this->assertTrue(Region::fromKanjiName('沖縄')->equals(Region::okinawa()));
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Invalid region name in kanji: 東京
-     */
     public function testFromKanjiNameWithInvalidValue()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid region name in kanji: 東京');
         Region::fromKanjiName('東京');
     }
 }
