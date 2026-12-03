@@ -215,8 +215,7 @@ class Currency
     public static function __callStatic(string $name, array $arguments): Currency
     {
         $isoCode = strtoupper($name);
-        $name = Currencies::getName($isoCode);
-        if (null === $name) {
+        if (!Currencies::exists($isoCode)) {
             throw new InvalidArgumentException(sprintf('Invalid currency code: %s', $isoCode));
         }
 

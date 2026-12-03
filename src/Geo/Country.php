@@ -3,7 +3,7 @@
 namespace Tanigami\ValueObjects\Geo;
 
 use InvalidArgumentException;
-use Symfony\Component\Intl\Intl;
+use Symfony\Component\Intl\Countries;
 
 /**
  * @method static Country ac
@@ -291,12 +291,11 @@ class Country
     public static function __callStatic(string $name, array $arguments)
     {
         $isoCode = strtoupper($name);
-        $name = Intl::getRegionBundle()->getCountryName($isoCode);
-        if (null === $name) {
+        if (!Countries::exists($isoCode)) {
             throw new InvalidArgumentException(sprintf('Invalid country code: %s', $isoCode));
         }
 
-        return new static($isoCode, $name);
+        return new static($isoCode, Countries::getName($isoCode));
     }
 
     /**
