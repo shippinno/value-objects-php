@@ -6,30 +6,24 @@ use PHPUnit\Framework\TestCase;
 
 class EmailAddressTest extends TestCase
 {
-    /**
-     * @expectedMessage Invalid email address: this_is_not_email_address
-     */
     public function testConstructorThrowsExceptionIfUrlIsInvalid()
     {
         $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid email address: this_is_not_email_address');
         new EmailAddress('this_is_not_email_address');
     }
 
-    /**
-     * @expectedMessage Invalid email address: email..@example.com'
-     */
     public function testConstructorValidatesStrict()
     {
         $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid email address: email..@example.com');
         new EmailAddress('email..@example.com');
     }
 
-    /**
-     * @expectedMessage Invalid email address: this_is_not_email_address
-     */
     public function testConstructorValidatesSoft()
     {
         $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid email address: this_is_not_email_address');
         new EmailAddress('email..@example.com', true);
         new EmailAddress('this_is_not_email_address', true);
     }
