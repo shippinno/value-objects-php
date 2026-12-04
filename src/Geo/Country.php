@@ -3,10 +3,9 @@
 namespace Tanigami\ValueObjects\Geo;
 
 use InvalidArgumentException;
-use Symfony\Component\Intl\Intl;
+use Symfony\Component\Intl\Countries;
 
 /**
- * @method static Country ac
  * @method static Country ad
  * @method static Country ae
  * @method static Country af
@@ -63,13 +62,11 @@ use Symfony\Component\Intl\Intl;
  * @method static Country cy
  * @method static Country cz
  * @method static Country de
- * @method static Country dg
  * @method static Country dj
  * @method static Country dk
  * @method static Country dm
  * @method static Country do
  * @method static Country dz
- * @method static Country ea
  * @method static Country ec
  * @method static Country ee
  * @method static Country eg
@@ -77,7 +74,6 @@ use Symfony\Component\Intl\Intl;
  * @method static Country er
  * @method static Country es
  * @method static Country et
- * @method static Country ez
  * @method static Country fi
  * @method static Country fj
  * @method static Country fk
@@ -108,7 +104,6 @@ use Symfony\Component\Intl\Intl;
  * @method static Country hr
  * @method static Country ht
  * @method static Country hu
- * @method static Country ic
  * @method static Country id
  * @method static Country ie
  * @method static Country il
@@ -222,7 +217,6 @@ use Symfony\Component\Intl\Intl;
  * @method static Country sx
  * @method static Country sy
  * @method static Country sz
- * @method static Country ta
  * @method static Country tc
  * @method static Country td
  * @method static Country tf
@@ -242,7 +236,6 @@ use Symfony\Component\Intl\Intl;
  * @method static Country ua
  * @method static Country ug
  * @method static Country um
- * @method static Country un
  * @method static Country us
  * @method static Country uy
  * @method static Country uz
@@ -255,7 +248,6 @@ use Symfony\Component\Intl\Intl;
  * @method static Country vu
  * @method static Country wf
  * @method static Country ws
- * @method static Country xk
  * @method static Country ye
  * @method static Country yt
  * @method static Country za
@@ -291,12 +283,11 @@ class Country
     public static function __callStatic(string $name, array $arguments)
     {
         $isoCode = strtoupper($name);
-        $name = Intl::getRegionBundle()->getCountryName($isoCode);
-        if (null === $name) {
+        if (!Countries::exists($isoCode)) {
             throw new InvalidArgumentException(sprintf('Invalid country code: %s', $isoCode));
         }
 
-        return new static($isoCode, $name);
+        return new static($isoCode, Countries::getName($isoCode));
     }
 
     /**

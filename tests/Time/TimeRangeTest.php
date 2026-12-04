@@ -7,12 +7,10 @@ use PHPUnit\Framework\TestCase;
 
 class TimeRangeTest extends TestCase
 {
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Start must be earlier than or same as end
-     */
     public function testStartMustBeEarlierThanOrSameAsEnd()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Start must be earlier than or same as end');
         new TimeRange(
             new DateTimeImmutable('2000-01-01 00:00:01'),
             new DateTimeImmutable('2000-01-01 00:00:00')

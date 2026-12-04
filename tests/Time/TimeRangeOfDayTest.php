@@ -6,12 +6,10 @@ use PHPUnit\Framework\TestCase;
 
 class TimeRangeOfDayTest extends TestCase
 {
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Start must be earlier than or same as end
-     */
     public function testStartMustBeEarlierThanOrSameAsEnd()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Start must be earlier than or same as end');
         new TimeRangeOfDay(
             new TimeOfDay(0, 0, 1),
             new TimeOfDay(0, 0, 0)

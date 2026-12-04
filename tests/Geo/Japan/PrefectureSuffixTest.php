@@ -18,12 +18,10 @@ class PrefectureSuffixTest extends TestCase
         $this->assertSame('県', PrefectureSuffix::ken()->kanjiName());
     }
 
-    /**
-     * @expectedException \BadMethodCallException
-     * @expectedExceptionMessage Cannot call static method: foo
-     */
     public function testInvalidFactoryMethod()
     {
+        $this->expectException(\BadMethodCallException::class);
+        $this->expectExceptionMessage('Cannot call static method: foo');
         PrefectureSuffix::foo();
     }
 }

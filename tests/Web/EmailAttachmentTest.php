@@ -14,21 +14,17 @@ class EmailAttachmentTest extends TestCase
         $this->assertSame('application/json', $emailAttachment->mimeType());
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage File name does not have extension: filename
-     */
     public function testFileNameHasToHaveExtension()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('File name does not have extension: filename');
         new EmailAttachment('file_content', 'filename');
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Mime type cannot be detected by extension: lol
-     */
     public function testFileNameCannotBeWithUnknownExtension()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Mime type cannot be detected by extension: lol');
         new EmailAttachment('file_content', 'filename.lol');
     }
 }

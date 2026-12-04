@@ -6,57 +6,45 @@ use PHPUnit\Framework\TestCase;
 
 class TimeOfDayTest extends TestCase
 {
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Hours must be between 0 and 23: -1
-     */
     public function testHoursCannotBeSmallerThan0()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Hours must be between 0 and 23: -1');
         new TimeOfDay(-1, 0, 0);
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Hours must be between 0 and 23: 24
-     */
     public function testHoursCannotBeGreaterThan23()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Hours must be between 0 and 23: 24');
         new TimeOfDay(24, 0, 0);
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Minutes must be between 0 and 59: -1
-     */
     public function testMinutesCannotBeSmallerThan0()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Minutes must be between 0 and 59: -1');
         new TimeOfDay(0, -1, 0);
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Minutes must be between 0 and 59: 60
-     */
     public function testMinutesCannotBeGreaterThan59()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Minutes must be between 0 and 59: 60');
         new TimeOfDay(0, 60, 0);
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Seconds must be between 0 and 59: -1
-     */
     public function testSecondsCannotBeSmallerThan0()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Seconds must be between 0 and 59: -1');
         new TimeOfDay(0, 0, -1);
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Seconds must be between 0 and 59: 60
-     */
     public function testSecondsCannotBeGreaterThan59()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Seconds must be between 0 and 59: 60');
         new TimeOfDay(0, 0, 60);
     }
 

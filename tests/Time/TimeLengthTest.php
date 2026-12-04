@@ -6,12 +6,10 @@ use PHPUnit\Framework\TestCase;
 
 class TimeLengthTest extends TestCase
 {
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Length cannot be negative in seconds: -1
-     */
     public function testTimeLengthCannotBeNegative()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Length cannot be negative in seconds: -1');
         TimeLength::ofSeconds(-1);
     }
 

@@ -6,21 +6,17 @@ use PHPUnit\Framework\TestCase;
 
 class LatitudeTest extends TestCase
 {
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Latitude must be between -90 and 90: -90.00001
-     */
     public function testLatitudeCannotBeSmallerThanMinus90()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Latitude must be between -90 and 90: -90.00001');
         new Latitude(-90.00001);
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Latitude must be between -90 and 90: 90.00001
-     */
     public function testLatitudeCannotBeGreaterThan90()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Latitude must be between -90 and 90: 90.00001');
         new Latitude(90.00001);
     }
 

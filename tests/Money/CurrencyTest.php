@@ -347,12 +347,36 @@ class CurrencyTest extends TestCase
         $this->assertSame(Currency::zwd()->decimalPlaces(), 2);
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     * @expectedExceptionMessage Invalid currency code: WTF
-     */
     public function testInvalidIsoCodeDoesNotWorkAsFactoryMethod()
     {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid currency code: WTF');
         Currency::wtf();
+    }
+
+    /**
+     * @dataProvider documentedIsoCodes
+     */
+    public function testEveryDocumentedFactoryMethodWorks(string $method)
+    {
+        $this->assertSame(strtoupper($method), Currency::$method()->isoCode());
+    }
+
+    public function documentedIsoCodes(): array
+    {
+        $docComment = (new \ReflectionClass(Currency::class))->getDocComment();
+        preg_match_all('/@method static Currency (\w+)/', $docComment, $matches);
+
+        return array_map(function (string $method) {
+            return [$method];
+        }, array_combine($matches[1], $matches[1]));
+    }
+
+    public function testDecimalPlacesOfLegacyCurrencies()
+    {
+        $this->assertSame(0, Currency::byr()->decimalPlaces());
+        $this->assertSame(2, Currency::cnh()->decimalPlaces());
+        $this->assertSame(2, Currency::ghc()->decimalPlaces());
+        $this->assertSame(2, Currency::mzm()->decimalPlaces());
     }
 }
