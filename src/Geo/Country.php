@@ -283,11 +283,21 @@ class Country
     public static function __callStatic(string $name, array $arguments)
     {
         $isoCode = strtoupper($name);
-        if (!Countries::exists($isoCode)) {
+        if (self::isUserAssigned($isoCode) || !Countries::exists($isoCode)) {
             throw new InvalidArgumentException(sprintf('Invalid country code: %s', $isoCode));
         }
 
         return new static($isoCode, Countries::getName($isoCode));
+    }
+
+    /**
+     * ISO 3166-1 のユーザー割り当てコード（AA、QM〜QZ、XA〜XZ、ZZ）か。
+     * symfony/intl 7 は SYMFONY_INTL_WITH_USER_ASSIGNED で XK を Countries に
+     * 入れるが、環境によって生成できる国が変わらないよう、常に受け付けない。
+     */
+    private static function isUserAssigned(string $isoCode): bool
+    {
+        return 1 === preg_match('/\A(AA|Q[M-Z]|X[A-Z]|ZZ)\z/', $isoCode);
     }
 
     /**
