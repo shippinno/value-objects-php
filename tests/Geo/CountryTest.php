@@ -2,10 +2,21 @@
 
 namespace Tanigami\ValueObjects\Geo;
 
+use Composer\InstalledVersions;
 use PHPUnit\Framework\TestCase;
 
 class CountryTest extends TestCase
 {
+    /**
+     * symfony/intl 5.4 の古い版（5.4.0 で確認）の地域データでの国名。
+     * 許している範囲（^5.4）に入るので、5.x のときだけこの名前も認める。
+     */
+    private const INTL5_OLDER_NAMES = [
+        'SH' => 'St. Helena',
+        'TF' => 'French Southern Territories',
+        'TR' => 'Turkey',
+    ];
+
     public function testValidIsoCodeWorksAsFactoryMethod()
     {
         $country = Country::us();
@@ -50,37 +61,29 @@ class CountryTest extends TestCase
      *
      * @dataProvider documentedCountryNames
      */
-    public function testEveryDocumentedCountryHasExpectedName(string $isoCode, string $expectedName)
+    public function testEveryDocumentedCountryHasExpectedName(string $isoCode, array $allowedNames)
     {
-        $allowedNames = [$expectedName];
-        if (isset(self::OLDER_INTL_NAMES[$isoCode])) {
-            $allowedNames[] = self::OLDER_INTL_NAMES[$isoCode];
-        }
         $this->assertContains(Country::{strtolower($isoCode)}()->name(), $allowedNames);
     }
 
     public function testCountryNameFixtureCoversEveryDocumentedCode()
     {
-        $codes = array_map('strtoupper', array_keys($this->documentedIsoCodes()));
-        sort($codes);
-        $this->assertSame($codes, array_keys($this->countryNameFixture()));
+        $this->assertEqualsCanonicalizing(
+            array_map('strtoupper', array_keys($this->documentedIsoCodes())),
+            array_keys($this->countryNameFixture())
+        );
     }
-
-    /**
-     * symfony/intl 5.4 の古い版（5.4.0 で確認）の地域データでの国名。
-     * 許している範囲（^5.4）に入るので、この名前も認める。
-     */
-    private const OLDER_INTL_NAMES = [
-        'SH' => 'St. Helena',
-        'TF' => 'French Southern Territories',
-        'TR' => 'Turkey',
-    ];
 
     public function documentedCountryNames(): array
     {
+        $isIntl5 = str_starts_with(InstalledVersions::getVersion('symfony/intl'), '5.');
         $cases = [];
         foreach ($this->countryNameFixture() as $isoCode => $name) {
-            $cases[$isoCode] = [$isoCode, $name];
+            $allowedNames = [$name];
+            if ($isIntl5 && isset(self::INTL5_OLDER_NAMES[$isoCode])) {
+                $allowedNames[] = self::INTL5_OLDER_NAMES[$isoCode];
+            }
+            $cases[$isoCode] = [$isoCode, $allowedNames];
         }
 
         return $cases;
