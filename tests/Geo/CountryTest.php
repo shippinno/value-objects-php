@@ -45,6 +45,58 @@ class CountryTest extends TestCase
     }
 
     /**
+     * symfony/intl の版で国名が変わっていないことを固定する。
+     * 期待値は symfony/intl 6.4.49・7.4.26 の結果（両者は同じ）。
+     *
+     * @dataProvider documentedCountryNames
+     */
+    public function testEveryDocumentedCountryHasExpectedName(string $isoCode, string $expectedName)
+    {
+        $allowedNames = [$expectedName];
+        if (isset(self::OLDER_INTL_NAMES[$isoCode])) {
+            $allowedNames[] = self::OLDER_INTL_NAMES[$isoCode];
+        }
+        $this->assertContains(Country::{strtolower($isoCode)}()->name(), $allowedNames);
+    }
+
+    public function testCountryNameFixtureCoversEveryDocumentedCode()
+    {
+        $codes = array_map('strtoupper', array_keys($this->documentedIsoCodes()));
+        sort($codes);
+        $this->assertSame($codes, array_keys($this->countryNameFixture()));
+    }
+
+    /**
+     * symfony/intl 5.4 の古い版（5.4.0 で確認）の地域データでの国名。
+     * 許している範囲（^5.4）に入るので、この名前も認める。
+     */
+    private const OLDER_INTL_NAMES = [
+        'SH' => 'St. Helena',
+        'TF' => 'French Southern Territories',
+        'TR' => 'Turkey',
+    ];
+
+    public function documentedCountryNames(): array
+    {
+        $cases = [];
+        foreach ($this->countryNameFixture() as $isoCode => $name) {
+            $cases[$isoCode] = [$isoCode, $name];
+        }
+
+        return $cases;
+    }
+
+    private function countryNameFixture(): array
+    {
+        return json_decode(
+            file_get_contents(__DIR__.'/fixtures/country-names.json'),
+            true,
+            512,
+            JSON_THROW_ON_ERROR
+        );
+    }
+
+    /**
      * symfony/intl 5.4 以降の Countries は、国ではない地域のコードと
      * ユーザー割り当てのコード（XK）を持たない。symfony/intl 3.x では
      * 名前を引けていたが、生成できない。
