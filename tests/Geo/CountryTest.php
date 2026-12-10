@@ -4,6 +4,7 @@ namespace Tanigami\ValueObjects\Geo;
 
 use Composer\InstalledVersions;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Intl\Countries;
 
 class CountryTest extends TestCase
 {
@@ -123,5 +124,30 @@ class CountryTest extends TestCase
             'Tristan da Cunha' => ['ta'],
             'Kosovo' => ['xk'],
         ];
+    }
+
+    /**
+     * symfony/intl 7 では SYMFONY_INTL_WITH_USER_ASSIGNED（または
+     * Countries::withUserAssigned(true)）で XK が Countries に入るが、
+     * 環境によらず生成できないままにする。
+     */
+    public function testUserAssignedCodeDoesNotWorkEvenIfIntlIncludesIt()
+    {
+        if (!method_exists(Countries::class, 'withUserAssigned')) {
+            // symfony/intl 5.4・6.x には切り替えが無く、XK は常に Countries に無い
+            $this->expectException(\InvalidArgumentException::class);
+            Country::xk();
+        }
+
+        $previous = Countries::withUserAssigned();
+        Countries::withUserAssigned(true);
+        try {
+            $this->assertTrue(Countries::exists('XK'), '前提: symfony/intl が XK を持つ状態にする');
+            $this->expectException(\InvalidArgumentException::class);
+            $this->expectExceptionMessage('Invalid country code: XK');
+            Country::xk();
+        } finally {
+            Countries::withUserAssigned($previous);
+        }
     }
 }
